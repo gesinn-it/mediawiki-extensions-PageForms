@@ -22,7 +22,8 @@
 		"nyc": "^18.0.0",
 		"qunit": "^3.0.0",
 		"rateyo": "2.3.2",
-		"sinon": "^22.0.0"
+		"sinon": "^22.0.0",
+		"typescript": "^5.9.3"
 	},
 	"overrides": {
 		"js-yaml": "^5.0.0",

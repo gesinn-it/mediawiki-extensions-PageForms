@@ -99,6 +99,11 @@
 			"matchPackageNames": ["rateyo"],
 			"enabled": false,
 			"description": "rateyo 2.3.2 is only the reference that tests/node-qunit/jquery.rateyo.test.js compares libs/jquery.rateyo.js (a compatible re-implementation) against. It must stay at exactly that version; the project is not maintained and the behaviour must not move."
+		},
+		{
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<6.0.0",
+			"description": "Hold typescript below 6.0.0: eslint-config-wikimedia 0.33 needs typescript as a peer dependency, and typescript 7 is incompatible with its @typescript-eslint (observed 2026-12-12: 'Cannot read properties of undefined (reading Cjs)'). Remove this ceiling once eslint-config-wikimedia ships a release that supports newer typescript."
 		}
 	]
 }

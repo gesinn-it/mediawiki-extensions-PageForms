@@ -1,8 +1,5 @@
 {
 	"root": true,
-	"parserOptions": {
-		"ecmaVersion": 6
-	},
 	"extends": [
 		"wikimedia/client/es2016",
 		"wikimedia/jquery",
