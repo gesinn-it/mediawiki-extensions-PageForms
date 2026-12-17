@@ -125,10 +125,6 @@ jobs:
         run: make ci
         if: matrix.coverage == false
 
-      - name: Run Phan static analysis
-        run: make install composer-phan
-        if: matrix.coverage == true && !matrix.jsonscript_only
-
       - name: Run tests with coverage
         run: make ci-coverage-quick
         if: matrix.coverage == true && !matrix.jsonscript_only
@@ -149,6 +145,10 @@ jobs:
         if: matrix.coverage == true
 
   # Allowed to fail and costly in runner minutes, so only on demand (workflow_dispatch).
+
+      - name: Run Phan static analysis
+        run: make composer-phan
+        if: matrix.coverage == true && !matrix.jsonscript_only
   test-experimental:
 
     if: github.event_name == 'workflow_dispatch'
