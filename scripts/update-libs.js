@@ -64,6 +64,12 @@ const LIBS = [
 			'jspreadsheet-null-guards',
 			'jspreadsheet-pf-autocomplete'
 		]
+	},
+	{
+		pkg: 'rater-js',
+		from: 'dist/rater-js.iife.min.js',
+		to: 'libs/rater-js.js',
+		patches: []
 	}
 ];
 

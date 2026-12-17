@@ -3,6 +3,20 @@
 
 	const api = new mw.Api();
 
+	/**
+	 * Read a numeric option from a data attribute. Anything other than a
+	 * number falls back to the default: rater-js options are numbers, never
+	 * page-controlled markup or strings.
+	 *
+	 * @param {string|number} value Attribute value
+	 * @param {number} fallback Default
+	 * @return {number}
+	 */
+	function numberOption( value, fallback ) {
+		const number = parseFloat( value );
+		return Number.isFinite( number ) ? number : fallback;
+	}
+
 	function sendData( $trigger ) {
 		const $autoedit = $trigger.closest( '.autoedit' );
 		const $result = $autoedit.find( '.autoedit-result' );
@@ -28,7 +42,8 @@
 				}
 			},
 			( code, error ) => {
-				// pfautoedit returns HTTP 4xx on error; mw.Api rejects with ('http', {xhr, ...})
+				// pfautoedit returns HTTP 4xx on error; mw.Api rejects with
+				// ('http', { xhr, ... })
 				const response = code === 'http' ? JSON.parse( error.xhr.responseText ) : error;
 				let text = ( response && response.responseText ) || '';
 				const errors = ( response && response.errors ) || [];
@@ -59,50 +74,58 @@
 		const confirmEdit = $editdata[ 0 ].classList.contains( 'confirm-edit' );
 		if ( confirmEdit ) {
 			OO.ui.confirm( mw.msg( 'pf_autoedit_confirm', targetpage ) )
-				.then( (confirmed) => {
+				.then( ( confirmed ) => {
 					if ( confirmed ) {
 						sendData( $trigger );
 					}
-				} )
+				} );
 		} else {
 			sendData( $trigger );
 		}
-	};
+	}
 
 	$.fn.applyRatingInput = function( fromCalendar ) {
-		const starWidth = $( this )
-			.attr( 'data-starwidth' );
-		let curValue = $( this )
-			.attr( 'data-curvalue' );
-		const numStars = $( this )
-			.attr( 'data-numstars' );
-		const allowsHalf = $( this )
-			.attr( 'data-allows-half' );
+		return this.each( function() {
+			const $rating = $( this );
+			const starWidth = $rating.attr( 'data-starwidth' );
+			if ( starWidth === undefined ) {
+				// This is probably because we're in a multiple-instance
+				// template "starter", but, in any case, just exit.
+				return;
+			}
 
-		if ( curValue === '' || curValue === undefined ) {
-			curValue = 0;
-		}
+			let curValue = fromCalendar;
+			if ( curValue === undefined ) {
+				curValue = $rating.attr( 'data-curvalue' );
+			}
+			curValue = numberOption( curValue, 0 );
 
-		const ratingsSettings = {
-			normalFill: '#ddd',
-			starWidth: starWidth,
-			numStars: numStars,
-			maxValue: numStars,
-			rating: curValue
-		};
+			const max = numberOption( $rating.attr( 'data-numstars' ), 5 );
+			const step = $rating.attr( 'data-allows-half' ) === undefined ? 1 : 0.5;
+			const readOnly = $rating.attr( 'disabled' ) !== undefined;
 
-		if ( allowsHalf === undefined ) {
-			ratingsSettings.fullStar = true;
-		} else {
-			ratingsSettings.halfStar = true;
-		}
+			// Re-applying the input (for example from a calendar) must not
+			// create a second widget on the same element.
+			const rater = $rating.data( 'pfRater' );
+			if ( rater ) {
+				rater.setRating( curValue );
+				return;
+			}
 
-		$( this )
-			.rateYo( ratingsSettings )
-			.on( 'rateyo.set', function( e, data ) {
-				handleAutoEditRating( $( this )
-					.parent(), data.rating );
-			} );
+			$rating.data( 'pfRater', window.raterJs( {
+				element: this,
+				max: max,
+				rating: curValue,
+				step: step,
+				starSize: numberOption( starWidth, 24 ),
+				readOnly: readOnly,
+				rateCallback: function( rating, done ) {
+					this.setRating( rating );
+					handleAutoEditRating( $rating.parent(), rating );
+					done();
+				}
+			} ) );
+		} );
 	};
 
 	$( () => {
