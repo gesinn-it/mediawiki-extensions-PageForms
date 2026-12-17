@@ -21,7 +21,6 @@
 		"jsdom": "^29.0.1",
 		"nyc": "^18.0.0",
 		"qunit": "^3.0.0",
-		"rateyo": "2.3.2",
 		"sinon": "^22.0.0",
 		"typescript": "^5.9.3"
 	},
@@ -40,6 +39,7 @@
 			"libs/jstree.js",
 			"libs/jsuites.js",
 			"libs/jspreadsheet.js",
+			"libs/rater-js.js",
 			"libs/select2.js",
 			"libs/Sortable.js"
 		]
@@ -48,6 +48,7 @@
 		"fullcalendar": "3.10.5",
 		"jspreadsheet-ce": "4.6.0",
 		"jstree": "3.3.17",
+		"rater-js": "2.0.0",
 		"select2": "4.0.13",
 		"sortablejs": "1.15.7"
 	}

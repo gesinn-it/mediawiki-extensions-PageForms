@@ -45,8 +45,8 @@ managing them via npm. This page lists them for reference, along with their lice
 _(compatible with this extension's GPL-2.0-or-later)_
 | Lightbox for image preview
 
-| link:https://github.com/prrashi/rateyo[rateYo]
-| API of 2.3.2 (re-implemented, see below)
+| link:https://github.com/fredolss/rater-js[rater-js]
+| 2.0.0
 | MIT
 | Star rating input
 
@@ -60,11 +60,12 @@ NOTE: Versions above reflect the code currently vendored in `libs/`.
 
 == Managed libraries
 
-Select2, Sortable.js, jsTree, FullCalendar and jspreadsheet are npm dependencies in
-`package.json` (exact versions). `scripts/update-libs.js` copies the unminified build
-from `node_modules` into `libs/` and then applies the Page Forms specific patches from
-`libs-patches/`. The files in `libs/` stay checked in, so ResourceLoader and the
-browser keep working with readable source.
+Select2, Sortable.js, jsTree, FullCalendar, jspreadsheet and rater-js are npm
+dependencies in `package.json` (exact versions). `scripts/update-libs.js` copies the
+browser build from `node_modules` into `libs/` and then applies the Page Forms specific
+patches from `libs-patches/`. The files in `libs/` stay checked in, so ResourceLoader
+and the browser keep working without a build step. rater-js is the exception: it is
+vendored as the minified standalone IIFE build, which injects its own CSS and SVG.
 
 [source,bash]
 ----
@@ -116,14 +117,18 @@ Every patch starts with a short description of why it exists.
   with together with the jspreadsheet upgrade.
 * *fancyBox* is planned to be replaced rather than upgraded (#280).
 
-== rateYo
+== rater-js
 
-rateYo has not been maintained since 2018. `libs/jquery.rateyo.js` is a compatible re-implementation:
-the same markup (so `skins/jquery.rateyo.css` and site CSS keep working), options, methods and events
-(`rateyo.init`, `rateyo.change`, `rateyo.set`). `tests/node-qunit/jquery.rateyo.test.js` runs it side by
-side with the original, which is a dev dependency (`rateyo` in `package.json`) used only by that test, and
-requires the same markup, events, return values and errors. The one known difference is the detection of
-mobile browsers, which uses a short list of user agents instead of the long list of the original.
+rater-js is dependency-free and injects its own CSS and SVG at runtime, so no
+`skins/` stylesheet is required. `libs/rater-js.js` is the standalone IIFE build
+(`dist/rater-js.iife.min.js`) and exposes `window.raterJs`. The Page Forms wrappers
+(`libs/PF_rating.js` and `libs/PF_AutoEditRating.js`) pass only numeric and boolean
+options read from the `data-*` attributes and cache the instance on the element.
+
+The abandoned rateYo library and its in-house re-implementation were removed (#287).
+rater-js has no `data-rateyo-star-svg` attribute and never parses page-controlled
+markup; the stored-XSS sink described there is therefore gone. The upstream switch
+is tracked in T449129 and Gerrit change 1387241.
 
 For build- and test-time dependencies (not shipped to the browser), see `composer.json`
 (PHP) and `package.json` (JavaScript tooling) in the repository root.

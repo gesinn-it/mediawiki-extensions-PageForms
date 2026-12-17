@@ -278,10 +278,9 @@
 		},
 		"ext.pageforms.autoeditrating": {
 			"scripts": [
-				"libs/jquery.rateyo.js",
+				"libs/rater-js.js",
 				"libs/PF_AutoEditRating.js"
 			],
-			"styles": "skins/jquery.rateyo.css",
 			"dependencies": [
 				"mediawiki.api",
 				"oojs-ui-windows"
@@ -389,16 +388,13 @@
 		},
 		"ext.pageforms.rating": {
 			"scripts": [
-				"libs/jquery.rateyo.js",
+				"libs/rater-js.js",
 				"libs/PF_rating.js"
 			],
 			"targets": [
 				"desktop",
 				"mobile"
 			]
-		},
-		"ext.pageforms.rating.styles": {
-			"styles": "skins/jquery.rateyo.css"
 		},
 		"ext.pageforms.originalValueLookup": {
 			"scripts": [
