@@ -1,4 +1,5 @@
 global.pageforms = global.pageforms || {};
+require( './autocompleteSettings.js' );
 require( '../../libs/ext.pf.select2.base.js' );
 require( '../../libs/ext.pf.select2.tokens.js' );
 const sinon = require( 'sinon' );

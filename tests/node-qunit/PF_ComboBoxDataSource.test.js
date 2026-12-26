@@ -15,6 +15,7 @@ global.pageforms.nameAttr = function ( element ) {
 	return global.pageforms.partOfMultiple( element ) ? 'origname' : 'name';
 };
 
+require( './autocompleteSettings.js' );
 require( '../../libs/PF_ComboBoxDataSource.js' );
 const sinon = require( 'sinon' );
 

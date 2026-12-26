@@ -180,7 +180,7 @@
 			dep_field_opts.base_value = $base_element.val();
 			dep_field_opts.base_prop = mw.config.get( 'wgPageFormsFieldProperties' )[dep_on] ||
 				$base_element.attr( "autocompletesettings" );
-			dep_field_opts.prop = $(input_id).attr( "autocompletesettings" ).split( "," )[0];
+			dep_field_opts.prop = pf.parseAutocompleteSettings( $( input_id ).attr( "autocompletesettings" ) ).source;
 
 			return dep_field_opts;
 		},

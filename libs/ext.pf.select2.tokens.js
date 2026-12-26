@@ -426,7 +426,7 @@
 	tokens_proto.getAjaxOpts = function() {
 		const input_id = this.id;
 		const autocomplete_opts = this.getAutocompleteOpts();
-		const data_source = autocomplete_opts.autocompletesettings.split(',')[0];
+		const data_source = pf.parseAutocompleteSettings( autocomplete_opts.autocompletesettings ).source;
 		let my_server = mw.util.wikiScript( 'api' );
 		const autocomplete_type = autocomplete_opts.autocompletedatatype;
 		my_server += "?action=pfautocomplete&format=json&" +
@@ -494,13 +494,7 @@
 		} else {
 			autoCompleteSettingsIntermediate = element.attr('autocompletesettings');
 		}
-		const field_values = autoCompleteSettingsIntermediate.split( ',' );
-		let delimiter = ",";
-		if (field_values[1] === 'list' && field_values[2] !== undefined && field_values[2] !== "") {
-			delimiter = field_values[2];
-		}
-
-		return delimiter;
+		return pf.parseAutocompleteSettings( autoCompleteSettingsIntermediate ).delimiter;
 	};
 
 	pf.select2.tokens.prototype = tokens_proto;

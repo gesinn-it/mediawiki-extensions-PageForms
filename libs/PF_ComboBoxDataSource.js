@@ -323,7 +323,7 @@
 			( $baseElement.attr( 'autocompletesettings' ) === 'external data'
 				? $baseElement.attr( 'data-autocomplete' )
 				: $baseElement.attr( 'autocompletesettings' ) );
-		opts.prop = $( inputId ).attr( 'autocompletesettings' ).split( ',' )[ 0 ];
+		opts.prop = pf.parseAutocompleteSettings( $( inputId ).attr( 'autocompletesettings' ) ).source;
 
 		return opts;
 	};

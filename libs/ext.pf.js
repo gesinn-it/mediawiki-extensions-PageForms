@@ -53,6 +53,22 @@ pf.buildAutocompleteParams = function ( dataType, settings, substr ) {
 };
 
 /**
+ * Split the autocompletesettings of a field, "name" or, for a list, "name,list[,delimiter]".
+ *
+ * The name of the source may contain commas, so only the list suffix is split off.
+ *
+ * @param {string} settings  the autocompletesettings value
+ * @return {{source: string, delimiter: string}} delimiter is "," if none is given
+ */
+pf.parseAutocompleteSettings = function ( settings ) {
+	const list = /^([\s\S]*),list(?:,([\s\S]*))?$/.exec( settings );
+	return {
+		source: list ? list[ 1 ] : settings,
+		delimiter: ( list && list[ 2 ] ) || ','
+	};
+};
+
+/**
  * Returns whether the element is part of a multiple-instance template
  * (i.e. has an origname attribute).
  *
