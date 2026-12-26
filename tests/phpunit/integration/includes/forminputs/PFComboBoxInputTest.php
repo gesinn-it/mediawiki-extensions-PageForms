@@ -162,6 +162,19 @@ class PFComboBoxInputTest extends MediaWikiIntegrationTestCase {
 		$this->assertStringNotContainsString( '>' . $curValue . '<', $html );
 	}
 
+	/**
+	 * The attribute is the source name that the JavaScript sends to the API and uses to find
+	 * the loaded values, so it must be the name itself, without any escaping besides HTML.
+	 */
+	public function testGetHtmlKeepsApostropheInAutocompleteSettings(): void {
+		$html = PFComboBoxInput::getHTML( '', 'TestField', false, false, [
+			'possible_values' => [],
+			'values from category' => "PFCombo's category",
+		] );
+
+		$this->assertStringContainsString( 'autocompletesettings="PFCombo&#039;s category"', $html );
+	}
+
 	public function testGetHtmlMandatoryAddsMandatoryFieldSpanClassToWrapper(): void {
 		$html = PFComboBoxInput::getHTML( '', 'TestField', true, false, [ 'possible_values' => [] ] );
 

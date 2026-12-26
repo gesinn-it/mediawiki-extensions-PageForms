@@ -84,7 +84,8 @@ class PFComboBoxInput extends PFFormInput {
 		} else {
 			[ $autocompleteSettings, $remoteDataType, $delimiter ] =
 				AutocompleteSettings::forField( $other_args, false );
-			$autocompleteSettings = str_replace( "'", "\'", $autocompleteSettings ?? '' );
+			// The attribute is there, empty, for a field without a source: the JavaScript expects it.
+			$autocompleteSettings ??= '';
 		}
 
 		$input_id = 'input_' . $counters->fieldNum;
