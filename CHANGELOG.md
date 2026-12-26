@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+### Fixed
+- Autocompletion works for a `tokens` input whose source name contains a comma, such as `values from category=A, B`, also when the values are fetched while typing; a custom `delimiter` is kept for such a field [`113a627b`](https://github.com/gesinn-it/mediawiki-extensions-PageForms/commit/113a627b) ([#298](https://github.com/gesinn-it/mediawiki-extensions-PageForms/issues/298))
+- Autocompletion works for a `combobox` input whose source name contains an apostrophe. Before, it showed no suggestions and the typed text was saved instead of a value [`747a2dd3`](https://github.com/gesinn-it/mediawiki-extensions-PageForms/commit/747a2dd3) ([#299](https://github.com/gesinn-it/mediawiki-extensions-PageForms/issues/299))
+
 ### Changed
 - The calendar format uses FullCalendar 3.10.5 (was 3.9.0), the last release of the 3.x line. It works as before [`d3b21f07`](https://github.com/gesinn-it/mediawiki-extensions-PageForms/commit/d3b21f07) [`50b29347`](https://github.com/gesinn-it/mediawiki-extensions-PageForms/commit/50b29347)
 
